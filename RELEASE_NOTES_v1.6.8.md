@@ -1,5 +1,5 @@
 # Astro Dwadasa - Release Notes (v1.6.8)
-**Version Code:** 15  
+**Version Code:** 16  
 **Version Name:** 1.6.8  
 **Release Date:** December 3, 2026  
 
@@ -19,7 +19,7 @@
 - **Significations of 12 Planets (Dvadasha Graha Karakas):** Complete 12-planet significations table (color, gemstone, grain, taste, direction, weekday, health indications, gender, significations, caste/varna) along with personalized Swakshetram, friendly, and enemy planet cards.
 - **Kundali Matching (Ponthana) & Dasha Comparison:** Side-by-side birth chart matching and comparative Dasha alignment for two profiles.
 - **Thraitha Shakam Daily Panchangam & Monthly Calendar:** Accurate location-based sunrise/sunset, moonrise/moonset, Telugu Masa, Samvatsaram, Tithi, and Nakshatra timings.
-- **8-Page Full Report PDF & Instant A4 Printing:** Export or print individual single/multi-page charts or a combined 8-page Full Report PDF (Kundali + Nakshatra + Dasacharam + 12 Planets Significations) cleanly formatted for A4 with `www.thraithashakam.org` footer on every page.
+- **8-Page Full Report PDF & Instant A4 Printing:** Export or print individual single/multi-page charts or the combined 8-page Full Report PDF (Kundali + Nakshatra + Dasacharam + 12 Planets Significations) cleanly formatted for A4.
 - **Multi-Language & Dual-Theme Experience:** Available in **Telugu, English, Hindi, Kannada, Tamil, Malayalam, and Odia** with **Light (Solar)** and **Dark (Cosmic)** themes, fast worldwide city/village search, and offline-saved birth profiles with Select All & multi-delete.
 
 ---
@@ -31,7 +31,7 @@
 • Renamed to Astro Dwadasa with a new 12-Planet Cosmic App Icon.
 • Thraitha Siddhantha Bhagavad Gita Link: Added cover preview & scrolling banner on Home.
 • Faster Global Location Search: Accurate city, town & village autocomplete while typing.
-• PDF Print Footer: Added clean centered www.thraithashakam.org footer on all PDF pages.
+• 16 KB Native Alignment & Edge-to-Edge Display Fixes for Android 15/16.
 • 8-Page Full Report PDF, multi-language fixes & saved profile Select All delete.
 ```
 
@@ -63,10 +63,11 @@ Highlights:
    - Updated `MainActivity.kt` (`shouldOverrideUrlLoading`) so external HTTP/HTTPS links open in Android's default browser cleanly.
 3. **Smart Prefix Location Autocomplete (`app.py`)**:
    - Combined Open-Meteo (GeoNames prefix search) and Komoot Photon (OSM place/boundary autocomplete) concurrently via `ThreadPoolExecutor`, plus settlement-only Nominatim fallback, ASCII diacritic folding, strict match scoring, and expanded `LOCAL_CITIES` offline coverage.
-4. **Universal PDF Footer (`www.thraithashakam.org`)**:
-   - Added shared `partials/pdf_footer.html` (`@page @bottom-center`, bold `15pt`) with `8mm` print bottom clearance across all PDF templates while keeping every existing PDF page count and layout intact.
+4. **16 KB Alignment & Edge-to-Edge Compliance (`Android 15/16`)**:
+   - Replaced `timezonefinderL`/`numpy` dependency with a 28.8 KB pure-Python compressed global timezone lookup (`static/data/tz_grid.json.gz`), upgraded AGP to `8.7.3` with `useLegacyPackaging = false` so 100% of 64-bit native `.so` libraries pass 16 KB ELF & ZIP alignment.
+   - Removed deprecated `android:statusBarColor` from `themes.xml` and wrapped `WebView` inside a `FrameLayout` using `enableEdgeToEdge()` and `ViewCompat.setOnApplyWindowInsetsListener` so content stays strictly clear of top status bar icons and bottom gesture/navigation bars.
 5. **Previous v1.6.8 UI & Translation Rollup**:
    - Combined 8-page Full Report PDF (`full_report_bundle.html`), compact 2-line Kundali print header, Select All / multi-delete saved profiles with visible custom checkboxes, and complete 6-language fixes for Dvadasha Graha Karakas (`chart3`).
 6. **Build & Release**:
-   - `versionCode`: 14 -> 15
+   - `versionCode`: 14 -> 16
    - `versionName`: 1.6.7 -> 1.6.8

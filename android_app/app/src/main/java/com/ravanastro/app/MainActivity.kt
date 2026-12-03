@@ -18,6 +18,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -129,18 +130,38 @@ class MainActivity : AppCompatActivity() {
         )
         super.onCreate(savedInstanceState)
 
+        // Wrap WebView inside a FrameLayout so system bar / cutout / IME insets
+        // shrink the container bounds cleanly (WebView ignores View.setPadding directly).
+        val rootContainer = FrameLayout(this).apply {
+            setBackgroundColor(Color.parseColor("#0F172A"))
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+
         // Create WebView UI immediately with dark background so launch renders cleanly
         webView = WebView(this)
         webView.setBackgroundColor(Color.parseColor("#121212"))
-        setContentView(webView)
+        rootContainer.addView(
+            webView,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+        setContentView(rootContainer)
 
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { v, windowInsets ->
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { v, windowInsets ->
             val insets = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
             )
             v.setPadding(insets.left, insets.top, insets.right, insets.bottom)
             WindowInsetsCompat.CONSUMED
         }
+        ViewCompat.requestApplyInsets(rootContainer)
 
         // Configure WebView settings for full app capabilities and smooth Back caching
         val settings: WebSettings = webView.settings

@@ -157,6 +157,25 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): Boolean {
+                val targetUri = request?.url ?: return false
+                val scheme = targetUri.scheme?.lowercase() ?: ""
+                val host = targetUri.host?.lowercase() ?: ""
+                if ((scheme == "http" || scheme == "https") && host != "127.0.0.1" && host != "localhost") {
+                    return try {
+                        startActivity(Intent(Intent.ACTION_VIEW, targetUri))
+                        true
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        false
+                    }
+                }
+                return false
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 if (url != null && url.startsWith("http://127.0.0.1:5000")) {

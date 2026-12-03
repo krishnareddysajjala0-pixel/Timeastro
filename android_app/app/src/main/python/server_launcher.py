@@ -34,16 +34,7 @@ def start_server():
         if bundle_dir not in sys.path:
             sys.path.insert(0, bundle_dir)
 
-        # Alias timezonefinder to timezonefinderL (pure Python lightweight version)
-        try:
-            import timezonefinderL as tf_light
-            if hasattr(tf_light, 'TimezoneFinderL') and not hasattr(tf_light, 'TimezoneFinder'):
-                setattr(tf_light, 'TimezoneFinder', tf_light.TimezoneFinderL)
-            sys.modules['timezonefinder'] = tf_light
-        except Exception as e:
-            print("[Ravan Astro Launcher] timezonefinderL alias notice:", e)
-
-        print(f"[Ravan Astro Server] Starting embedded Flask server from {bundle_dir}...")
+        print(f"[Astro Dwadasa Server] Starting embedded Flask server from {bundle_dir}...")
 
         # Import app module dynamically after setting up paths and aliases
         from app import app

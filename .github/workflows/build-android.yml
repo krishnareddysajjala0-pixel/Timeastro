@@ -91,7 +91,7 @@ jobs:
           NOTES="Automated Android build from commit ${{ github.sha }} ($(date -u +'%Y-%m-%d %H:%M UTC'))."
           if gh release view latest-android >/dev/null 2>&1; then
             gh release upload latest-android "${FILES[@]}" --clobber
-            gh release edit latest-android --title "Latest Ravan Astro Android Build" --notes "$NOTES" --target "${{ github.ref_name }}"
+            gh release edit latest-android --title "Latest Astro Dwadasa Android Build" --notes "$NOTES" --target "${{ github.ref_name }}"
           else
-            gh release create latest-android "${FILES[@]}" --title "Latest Ravan Astro Android Build" --notes "$NOTES" --target "${{ github.ref_name }}"
+            gh release create latest-android "${FILES[@]}" --title "Latest Astro Dwadasa Android Build" --notes "$NOTES" --target "${{ github.ref_name }}"
           fi

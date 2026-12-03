@@ -53,13 +53,13 @@ Highlights:
 
 ---
 
-## What's New & Technical Change Log (v1.6.8 / Version Code 15)
+## What's New & Technical Change Log (v1.6.8 / Version Code 16)
 
 1. **Rebranding & Updated Play Store App Icon**:
    - Renamed app display name across Android (`strings.xml`, `MainActivity.kt`), Web PWA (`manifest.json`), Privacy Policy (`privacy.html`), GitHub Releases workflow, and iOS (`capacitor.config.json`, `www/index.html`) to **Astro Dwadasa** (preserving `applicationId = "com.ravanastro.app"` for seamless Play Store updates).
    - Replaced all Web (`512x512`, `192x192`, `64x64`), Android (`mipmap-mdpi` through `mipmap-xxxhdpi`), and iOS (`AppIcon.appiconset`) launcher icons with the updated 12-Planet Cosmic icon.
 2. **Thraitha Siddhantha Bhagavad Gita Banner & External Links**:
-   - Added clickable `#thraitha-gita-banner` scrolling marquee directly below Prabodha Tarangalu on Home linking to `https://www.thraithashakam.org/` with localized text in all 7 languages and crisp cover thumbnail.
+   - Added clickable `#thraitha-gita-banner` scrolling marquee directly below Prabodha Tarangalu on Home linking to `https://www.thraithashakam.org/` with localized text in all 7 languages and crisp cover thumbnail (`head`-inlined styles + explicit dimensions prevent initial-load image flash).
    - Updated `MainActivity.kt` (`shouldOverrideUrlLoading`) so external HTTP/HTTPS links open in Android's default browser cleanly.
 3. **Smart Prefix Location Autocomplete (`app.py`)**:
    - Combined Open-Meteo (GeoNames prefix search) and Komoot Photon (OSM place/boundary autocomplete) concurrently via `ThreadPoolExecutor`, plus settlement-only Nominatim fallback, ASCII diacritic folding, strict match scoring, and expanded `LOCAL_CITIES` offline coverage.
